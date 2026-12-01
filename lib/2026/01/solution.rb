@@ -1,19 +1,7 @@
 input
   .map(&:to_i)
   .tally
-  .to_a
-  .sort_by { -it.last }
-  .first(3)
+  .sort_by(&:last)
   .map(&:first)
-  .inject(&:*)
-  .tap { puts "Part I: %s" % it }
-
-input
-  .map(&:to_i)
-  .tally
-  .to_a
-  .sort_by { -it.last }
-  .last(3)
-  .map(&:first)
-  .inject(&:*)
-  .tap { puts "Part II: %s" % it }
+  .tap { puts "Part I: %s" % it.last(3).inject(:*) }
+  .tap { puts "Part II: %s" % it.first(3).inject(:*) }
